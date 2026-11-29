@@ -257,6 +257,11 @@ const texto = (no) => (no.filhos || []).map((x) => x.texto !== undefined ? x.tex
   const esc = porId(raiz, "pc-escala"), notas = porId(raiz, "pc-notas"), irmaos = esc.pai.filhos.filter((x) => x.tag);
   assert.ok(notas && notas.tag === "div" && irmaos[irmaos.indexOf(esc) + 1] === notas && !texto(notas).trim(), "notas logo abaixo da escala");
   assert.ok(/semitom/.test(texto(porId(raiz, "aj-escala"))) && /▶/.test(texto(porId(raiz, "aj-tom"))), "o ? explica os saltos e o ▶");
+  /* orientação que saiu da conferência de um relato de construtor: o cone é só para bocal que estreita de verdade, e os furos
+     se medem do pé depois de afinar o tubo (o comprimento da conta é ponto de partida, depende do sopro de cada um) */
+  assert.ok(/deixe desmarcado/.test(texto(porId(raiz, "aj-cone"))), "o ? do cone diz quando não marcar");
+  assert.ok(/id="pc-cautela" class="pc-mini">[^<]*medindo do pé/.test(html), "resultado: uma linha de cautela, furos medidos do pé");
+  assert.ok(/medindo a partir do pé<\/b>/.test(html) && /alinhe a marca "PÉ" do molde/.test(html), "passo a passo: furos e molde pelo pé");
   assert.ok(/pife-modo\.js/.test(html) && html.indexOf("pife-modo.js") < html.indexOf("pife-ui.js") && html.indexOf("escalas.js") < html.indexOf("pife-ui.js"), "pife-modo.js e escalas.js antes de pife-ui.js");
 }));
 

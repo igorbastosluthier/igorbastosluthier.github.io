@@ -40,6 +40,7 @@ const itens = [
   ["Esse resultado ajudou? Sim / Não", "f", /"pc-resumo"/, /"naf-resumo"/],
   ["Caixa \"Atenção\" com os avisos do resultado", "j", /class="pc-aviso"/, /class="pc-aviso"/],
   ["Linha de status \"Tudo dentro do normal\"", "j", /Tudo dentro do normal para esse tubo/, /Tudo dentro do normal para essa flauta/],
+  ["Linha de cautela no resultado (conferir no afinador)", "h", /id="pc-cautela" class="pc-mini"/, /id="naf-cautela" class="pc-mini"/],
   ["Imprimir molde em tamanho real", "h", /id="pc-imprimir"/, /id="naf-imprimir"/],
   ["Copiar link deste cálculo (+ \"Link copiado\")", "h", /id="pc-copiado"/, /id="naf-copiado"/],
   ["Guia / material de construção na página", "h", /id="pc-dig"|class="pc-dig"/, /class="naf-material"/, "o guia completo abaixo é do Pífano; a NAF tem o bloco \"Para construir a sua flauta nativa\" com links"],
