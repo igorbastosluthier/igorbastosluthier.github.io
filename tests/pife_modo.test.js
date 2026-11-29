@@ -32,10 +32,12 @@ ok("um formulário só: nada do modo básico no motor da tela (sem padrões esco
   const base = sugerida(cru("sol", 6, "diatonica-maior-jonia")), pe0 = P.calcular(base).bocaAoPe;
   [{ la: 432 }, { temp: 35 }, { parede: 3 }, { cone: true }, { embForma: "oval", embL: 9, embC: 12 }, { lip: 2 }].forEach((x) =>
     assert.ok(Math.abs(P.calcular(Object.assign({}, base, x)).bocaAoPe - pe0) > 0.05, JSON.stringify(x) + " precisa mudar a conta"));
-  /* referência fixa (Sol 4, Lá 432, 35 °C, tubo 18, parede 3, oval 9 × 11, porta-lábios 2, bocal cônico): a página mostra isto */
+  /* referência fixa (Sol 4, Lá 432, 35 °C, tubo 18, parede 3, oval 9 × 11, porta-lábios 2, bocal cônico): a página mostra isto.
+     Era 408,3 mm quando o cone alongava o tubo; com a correção do cone (tests/pife_cone.test.js) fica mais curto que o reto (400,1). */
   const av = sugerida(cru("sol", 6, "diatonica-maior-jonia", { la: 432, temp: 35, parede: 3, embForma: "oval", embL: 9, embC: 11, lip: 2, cone: true }));
   assert.deepStrictEqual(av.furos, [8, 10, 7, 10, 10, 10]);
-  assert.strictEqual(P.calcular(av).bocaAoPe.toFixed(1), "408.3");
+  assert.strictEqual(P.calcular(av).bocaAoPe.toFixed(1), "396.0");
+  assert.strictEqual(P.calcular(Object.assign({}, av, { cone: false })).bocaAoPe.toFixed(1), "400.1");
   assert.strictEqual(P.calcular(base).bocaAoPe.toFixed(1), "387.5");
 });
 

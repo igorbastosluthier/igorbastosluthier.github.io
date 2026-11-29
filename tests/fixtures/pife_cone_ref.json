@@ -1,0 +1,276 @@
+{
+ "origem": "tests/gen_pife_cone_ref.py: modelo independente de matrizes de transferência; tubo liso com o bocal em parábola x tubo reto, mesmo furo do sopro e mesmo lábio",
+ "leitura": "delta_ref_mm > 0: com o bocal cônico, o tubo que dá a nota é mais curto",
+ "casos": [
+  {
+   "caso": "Sol 4, tubo 18, parede 4, sopro 10",
+   "midi": 67,
+   "D": 18.0,
+   "parede": 4.0,
+   "emb": 10.0,
+   "temp": 25.0,
+   "notas": [
+    {
+     "semitons": 0,
+     "hz": 391.995,
+     "delta_ref_mm": 4.4
+    },
+    {
+     "semitons": 2,
+     "hz": 440.0,
+     "delta_ref_mm": 3.15
+    },
+    {
+     "semitons": 4,
+     "hz": 493.883,
+     "delta_ref_mm": 1.73
+    },
+    {
+     "semitons": 5,
+     "hz": 523.251,
+     "delta_ref_mm": 0.95
+    },
+    {
+     "semitons": 7,
+     "hz": 587.33,
+     "delta_ref_mm": -0.71
+    },
+    {
+     "semitons": 9,
+     "hz": 659.255,
+     "delta_ref_mm": -2.5
+    },
+    {
+     "semitons": 11,
+     "hz": 739.989,
+     "delta_ref_mm": -4.33
+    }
+   ]
+  },
+  {
+   "caso": "Lá 4, tubo 17, parede 4, sopro 9",
+   "midi": 69,
+   "D": 17.0,
+   "parede": 4.0,
+   "emb": 9.0,
+   "temp": 25.0,
+   "notas": [
+    {
+     "semitons": 0,
+     "hz": 440.0,
+     "delta_ref_mm": 3.05
+    },
+    {
+     "semitons": 2,
+     "hz": 493.883,
+     "delta_ref_mm": 1.87
+    },
+    {
+     "semitons": 4,
+     "hz": 554.365,
+     "delta_ref_mm": 0.52
+    },
+    {
+     "semitons": 5,
+     "hz": 587.33,
+     "delta_ref_mm": -0.2
+    },
+    {
+     "semitons": 7,
+     "hz": 659.255,
+     "delta_ref_mm": -1.75
+    },
+    {
+     "semitons": 9,
+     "hz": 739.989,
+     "delta_ref_mm": -3.37
+    },
+    {
+     "semitons": 11,
+     "hz": 830.609,
+     "delta_ref_mm": -5.02
+    }
+   ]
+  },
+  {
+   "caso": "Lá 4, tubo 16,8, parede 4, sopro 11,9",
+   "midi": 69,
+   "D": 16.8,
+   "parede": 4.0,
+   "emb": 11.9,
+   "temp": 26.0,
+   "notas": [
+    {
+     "semitons": 0,
+     "hz": 440.0,
+     "delta_ref_mm": 4.98
+    },
+    {
+     "semitons": 2,
+     "hz": 493.883,
+     "delta_ref_mm": 4.04
+    },
+    {
+     "semitons": 4,
+     "hz": 554.365,
+     "delta_ref_mm": 2.95
+    },
+    {
+     "semitons": 5,
+     "hz": 587.33,
+     "delta_ref_mm": 2.35
+    },
+    {
+     "semitons": 7,
+     "hz": 659.255,
+     "delta_ref_mm": 1.03
+    },
+    {
+     "semitons": 9,
+     "hz": 739.989,
+     "delta_ref_mm": -0.42
+    },
+    {
+     "semitons": 11,
+     "hz": 830.609,
+     "delta_ref_mm": -1.98
+    }
+   ]
+  },
+  {
+   "caso": "Dó 5, tubo 15,5, parede 3,5, sopro 8",
+   "midi": 72,
+   "D": 15.5,
+   "parede": 3.5,
+   "emb": 8.0,
+   "temp": 25.0,
+   "notas": [
+    {
+     "semitons": 0,
+     "hz": 523.251,
+     "delta_ref_mm": 1.92
+    },
+    {
+     "semitons": 2,
+     "hz": 587.33,
+     "delta_ref_mm": 0.88
+    },
+    {
+     "semitons": 4,
+     "hz": 659.255,
+     "delta_ref_mm": -0.28
+    },
+    {
+     "semitons": 5,
+     "hz": 698.456,
+     "delta_ref_mm": -0.91
+    },
+    {
+     "semitons": 7,
+     "hz": 783.991,
+     "delta_ref_mm": -2.24
+    },
+    {
+     "semitons": 9,
+     "hz": 880.0,
+     "delta_ref_mm": -3.62
+    },
+    {
+     "semitons": 11,
+     "hz": 987.767,
+     "delta_ref_mm": -4.99
+    }
+   ]
+  },
+  {
+   "caso": "Ré 5, tubo 14, parede 3, sopro 7",
+   "midi": 74,
+   "D": 14.0,
+   "parede": 3.0,
+   "emb": 7.0,
+   "temp": 25.0,
+   "notas": [
+    {
+     "semitons": 0,
+     "hz": 587.33,
+     "delta_ref_mm": 1.5
+    },
+    {
+     "semitons": 2,
+     "hz": 659.255,
+     "delta_ref_mm": 0.56
+    },
+    {
+     "semitons": 4,
+     "hz": 739.989,
+     "delta_ref_mm": -0.5
+    },
+    {
+     "semitons": 5,
+     "hz": 783.991,
+     "delta_ref_mm": -1.06
+    },
+    {
+     "semitons": 7,
+     "hz": 880.0,
+     "delta_ref_mm": -2.25
+    },
+    {
+     "semitons": 9,
+     "hz": 987.767,
+     "delta_ref_mm": -3.48
+    },
+    {
+     "semitons": 11,
+     "hz": 1108.731,
+     "delta_ref_mm": -4.69
+    }
+   ]
+  },
+  {
+   "caso": "Ré 4, tubo 22, parede 5, sopro 12",
+   "midi": 62,
+   "D": 22.0,
+   "parede": 5.0,
+   "emb": 12.0,
+   "temp": 25.0,
+   "notas": [
+    {
+     "semitons": 0,
+     "hz": 293.665,
+     "delta_ref_mm": 6.51
+    },
+    {
+     "semitons": 2,
+     "hz": 329.628,
+     "delta_ref_mm": 4.85
+    },
+    {
+     "semitons": 4,
+     "hz": 369.994,
+     "delta_ref_mm": 2.96
+    },
+    {
+     "semitons": 5,
+     "hz": 391.995,
+     "delta_ref_mm": 1.93
+    },
+    {
+     "semitons": 7,
+     "hz": 440.0,
+     "delta_ref_mm": -0.27
+    },
+    {
+     "semitons": 9,
+     "hz": 493.883,
+     "delta_ref_mm": -2.63
+    },
+    {
+     "semitons": 11,
+     "hz": 554.365,
+     "delta_ref_mm": -5.05
+    }
+   ]
+  }
+ ]
+}

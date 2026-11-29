@@ -110,7 +110,7 @@ module.exports = async (p, base) => {
   r = await J(PRE + `$('pc-la').value='432';$('pc-la').dispatchEvent(new Event('input',{bubbles:true}));set('pc-temp','35');set('pc-parede','3');set('pc-emb-forma','oval');set('pc-emb-l','9');set('pc-emb-c','11');
     $('pc-lip-sim').checked=true;$('pc-lip-sim').dispatchEvent(new Event('input',{bubbles:true}));set('pc-lip','2');$('pc-cone').checked=true;$('pc-cone').dispatchEvent(new Event('input',{bubbles:true}));
     return {pe:pe(),furos:[...document.querySelectorAll('#pc-furos input')].map(i=>i.value).join(',')}`);
-  ok(r.pe === "408,3 mm" && r.furos === "8,10,7,10,10,10", "Lá 432, 35 °C, parede 3, oval 9 × 11, porta-lábios 2, cone: 408,3 mm, igual à referência", JSON.stringify(r));
+  ok(r.pe === "396,0 mm" && r.furos === "8,10,7,10,10,10", "Lá 432, 35 °C, parede 3, oval 9 × 11, porta-lábios 2, cone: 396,0 mm, igual à referência", JSON.stringify(r));
 
   r = await J(PRE + `return {modelo:!!document.querySelector('[data-modelo],.pc-modelos')}`);
   ok(!r.modelo, "sem 'Começar de um modelo' (pedido do Igor, 23/11)", JSON.stringify(r));

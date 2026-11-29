@@ -61,11 +61,23 @@
   /* para o limite de agudo (frequência de corte) continua a de Benade, t + 0,75 d: o alcance e os avisos não mudam */
   function espessuraCorte(parede, d) { return parede + 0.75 * d; }
 
-  /* fração do diâmetro do corpo no centro do sopro, na parábola de Boehm: 0,9 na rolha, 1,0 a 1/4 do comprimento */
-  function diametroConeNoSopro(e) {
-    var compr = velocidadeSom(e.temp || 25) / (2 * freqMidi((TONS.filter(function (t) { return t.id === e.tom; })[0] || TONS[12]).midi, e.la || 440));
-    var Lc = compr / 4, x = e.D;
-    return 0.9 + 0.1 * Math.pow(Math.min(x / Lc, 1), 2);
+  /* Bocal cônico (opcional), na parábola de Boehm que a tela desenha: d(x) = D (0,9 + 0,1 (x / Lc)²), x contado da rolha;
+     0,9 D na rolha e o diâmetro do corpo a Lc = 1/4 do tubo (da rolha ao pé). A rolha fica a um diâmetro interno do sopro. */
+  function fracaoCone(xDaRolha, Lc) { var u = Math.min(xDaRolha / Lc, 1); return 0.9 + 0.1 * u * u; }
+  /* Quanto o estreitamento do bocal muda o comprimento que dá a nota f (mm; positivo = o tubo fica mais CURTO).
+     O trecho estreito perto do sopro pesa como tubo a mais nas notas graves e como tubo a menos nas agudas (é assim que
+     o bocal cônico aproxima as oitavas). Conta de 1ª ordem: −∫ [(d/D)² − 1] cos(2k (x + Ce)) dx, do centro do sopro
+     até o fim do estreitamento, com k = 2πf/c. Conferida com um modelo independente de matrizes de transferência
+     (tests/pife_cone.test.js, diferença de até 0,8 mm). Antes desta conta, o cone só trocava o diâmetro dentro da
+     correção do sopro: isso ALONGAVA o tubo (5 a 10 mm), quando o bocal cônico pede o tubo mais curto. */
+  function correcaoCone(D, Ce, Lc, f, c) {
+    var fim = Lc - D, k = 2 * Math.PI * f / c, n = 48, soma = 0;
+    if (!(fim > 0)) return 0;
+    for (var i = 0; i < n; i++) {
+      var x = (i + 0.5) * fim / n, g = fracaoCone(x + D, Lc);
+      soma += (g * g - 1) * Math.cos(2 * k * (x + Ce));
+    }
+    return -soma * fim / n;
   }
 
   function diametroSopro(e) {
@@ -90,24 +102,29 @@
     /* furo do sopro redondo (emb) ou oval (embL = largura, atravessando o tubo; embC = comprimento, ao longo dele):
        o diâmetro equivalente é o do furo redondo de mesma área. O porta-lábios aumenta a altura da "chaminé" do sopro. */
     var embD = diametroSopro(e), chamine = t + (e.lip || 0);
-    /* cabeça cônica (opcional, modelo Boehm): no furo do sopro o tubo é mais estreito; a correção da embocadura usa o
-       diâmetro local ali (Flutomat), o que muda o comprimento do tubo e a posição dos furos */
-    var Demb = e.cone ? D * diametroConeNoSopro(e) : D;
-    var Ce = correcaoEmbocadura(Demb, chamine, embD);
+    var Ce = correcaoEmbocadura(D, chamine, embD);
     var Cp = correcaoPonta(D);
     var d = e.furos.slice(), semis = semitonsDe(e), n = d.length, aux = e.aux || [];
     var f0 = freqMidi(tom.midi, e.la);
     var fechados = d.map(function (di) { return correcaoFechado(D, t, di); });
     var somaFechados = function (de) { var s = 0; for (var j = de; j < n; j++) s += fechados[j]; return s; };
+    /* bocal cônico (opcional, modelo Boehm): correção própria para cada nota (correcaoCone). O estreitamento ocupa 1/4 do
+       tubo, e o tubo depende dele: três voltas acertam os dois. Sem cone, a parcela é zero e a conta é a de sempre. */
+    var Lc = 0, cone = function (f) { return e.cone ? correcaoCone(D, Ce, Lc, f, c) : 0; };
+    if (e.cone) {
+      var peReto = c / (2 * f0) - Ce - Cp - somaFechados(0);
+      Lc = (D + peReto) / 4;
+      for (var volta = 0; volta < 3; volta++) Lc = (D + peReto - cone(f0)) / 4;
+    }
 
-    var pe = c / (2 * f0) - Ce - Cp - somaFechados(0); /* da boca (centro do sopro) até o pé */
+    var pe = c / (2 * f0) - Ce - cone(f0) - Cp - somaFechados(0); /* da boca (centro do sopro) até o pé */
     var furos = [];
     var anterior = pe;
     for (var i = 0; i < n; i++) {
       var midi = tom.midi + semis[i];
       var f = freqMidi(midi, e.la);
       var meia = c / (2 * f);
-      var base = meia - Ce - somaFechados(i + 1);
+      var base = meia - Ce - cone(f) - somaFechados(i + 1);
       var te = espessuraEfetiva(t, d[i]);
       var x = base - 10, s = 0, Cop = 0;
       for (var k = 0; k < 200; k++) {
@@ -131,7 +148,7 @@
       anterior = x;
     }
     return {
-      cone: e.cone ? { sopro: D * diametroConeNoSopro(e), rolha: D * 0.9 } : null,
+      cone: e.cone ? { sopro: D * fracaoCone(D, Lc), rolha: D * 0.9, inicio: Lc, correcao: cone(f0) } : null,
       tom: tom, f0: f0, velocidade: c, correcaoEmbocadura: Ce, correcaoPonta: Cp,
       bocaAoPe: pe, rolha: D * 1.0, furos: furos, avisos: avisos(e, pe, furos)
     };
