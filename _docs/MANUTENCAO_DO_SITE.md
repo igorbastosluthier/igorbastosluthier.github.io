@@ -74,6 +74,7 @@ git push origin main
 | `node tests/furos_varredura.test.js` | todas as escalas × furos × tons do pífano e da NAF (e Personalizada): 0 furos encostados, 0 erros, notas certas |
 | `python tools/build_search_index.py --check` | o índice da busca e os ids das peças estão em dia com as páginas (sai com erro se esqueceram de rodar o script) |
 | `node tests/busca.test.js` | busca: todo link do índice cai num id que existe, toda miniatura existe, e as buscas do Igor (pifano, jacaranda, aguia, lobo, irlandesa, afinador, calculadora, estojo, roxinho sol…) trazem o certo |
+| `python tools/pecas_distintas.py` | Irlandesa (página e galeria): uma flauta por card. Cada card aponta para uma peça em `tests/fixtures/pecas_irlandesa.json`; falha se dois cards mostram a mesma flauta (ou um card antigo repetido volta), se a legenda não cita a madeira, se uma foto se repete (hash perceptual) ou se há menos de 3 madeiras. Card novo de irlandesa: incluir na lista |
 | `tests/browser/*.test.js` | testes no navegador (Chrome via CDP, `tests/browser/cdp.js`) da tela da NAF e da busca (`busca.test.js`: lupa em todas as páginas e larguras, `/`, Enter, Esc, celular; `BUSCA_FOTOS=<pasta>` grava as fotos da tela) |
 
 ---
