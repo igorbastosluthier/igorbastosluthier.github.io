@@ -1,18 +1,50 @@
 {
  "_sobre": "Uma flauta física por card na Irlandesa (pedido do Igor, 12/12/2026: 'está tudo praticamente a mesma flauta com datas diferentes'). Cada card aponta para a peça que mostra; dois cards não podem mostrar a mesma peça. 'removidos' guarda os cards antigos que eram repetição, para não voltarem. Conferido por python tools/pecas_distintas.py.",
  "pecas": {
-  "muirapiranga-latao-4p-2025": {"madeira": "muirapiranga", "partes": 4, "aneis": "latão", "fontes": "acervo 13 a 15/02/2025; Instagram 08/02 e 27/03/2025"},
-  "jacaranda-latao-2p-2025": {"madeira": "jacarandá", "partes": 2, "aneis": "latão", "fontes": "Instagram 07/07/2025"},
-  "roxinho-latao-4p-2025": {"madeira": "roxinho", "partes": 4, "aneis": "latão", "fontes": "Instagram 15 e 23/05/2025"},
-  "jacaranda-latao-4p-2025": {"madeira": "jacarandá", "partes": 4, "aneis": "latão", "fontes": "acervo 12/06/2025; Instagram 13/06/2025"},
-  "roxinho-aluminio-3p-2022": {"madeira": "roxinho", "partes": 3, "aneis": "alumínio", "fontes": "Instagram 31/12/2022, 22/03/2023, 02/04/2023, 25/05/2024 (mesma flauta, mesmo modelo)"}
+  "muirapiranga-latao-4p-2025": {
+   "madeira": "muirapiranga",
+   "partes": 4,
+   "aneis": "latão",
+   "fontes": "acervo 13 a 15/02/2025; Instagram 08/02 e 27/03/2025"
+  },
+  "jacaranda-latao-2p-2025": {
+   "madeira": "jacarandá",
+   "partes": 2,
+   "aneis": "latão",
+   "fontes": "Instagram 07/07/2025"
+  },
+  "roxinho-latao-4p-2025": {
+   "madeira": "roxinho",
+   "partes": 4,
+   "aneis": "latão",
+   "fontes": "Instagram 15 e 23/05/2025"
+  },
+  "jacaranda-latao-4p-2025": {
+   "madeira": "jacarandá",
+   "partes": 4,
+   "aneis": "latão",
+   "fontes": "acervo 12/06/2025; Instagram 13/06/2025"
+  },
+  "roxinho-aluminio-3p-2022": {
+   "madeira": "roxinho",
+   "partes": 3,
+   "aneis": "alumínio",
+   "fontes": "Instagram 31/12/2022, 22/03/2023, 02/04/2023, 25/05/2024 (mesma flauta, mesmo modelo)"
+  },
+  "massaranduba-2p-2022": {
+   "madeira": "massaranduba",
+   "partes": 2,
+   "aneis": "sem",
+   "fontes": "Instagram e acervo 02/08/2022; uma das primeiras, experiência (Igor 12/12/2026: pode estar no site)"
+  }
  },
  "cards": {
   "p-b73ccfb9b4723c98": "muirapiranga-latao-4p-2025",
   "p-31ee48953793fbb5": "jacaranda-latao-2p-2025",
   "p-572182659699b1bb": "roxinho-latao-4p-2025",
   "p-622358978f7487d0": "jacaranda-latao-4p-2025",
-  "p-fefdf31b2324ac27": "roxinho-aluminio-3p-2022"
+  "p-fefdf31b2324ac27": "roxinho-aluminio-3p-2022",
+  "p-26e6d95d27980666": "massaranduba-2p-2022"
  },
  "removidos": {
   "p-00cae5365027cd09": "jacaranda-latao-2p-2025",
