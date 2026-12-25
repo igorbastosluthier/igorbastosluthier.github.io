@@ -23,6 +23,7 @@ function calc(){var m=M(),tot=0,lin=[m.n],obs='',tom=null,parts=1,chk={};
  ma.querySelectorAll('input').forEach(function(c){chk[m.add[c.value][0]]=c.checked});
  if(m.parts){var p=m.parts[mp.value];tot=p[1];lin.push(p[0]);parts=parseInt(p[0],10);tom='Ré grave'}
  else{var w=m.w[mw.value];tom=m.t[mt.value];tot=w[1][mt.value];if(m.w.length>1)lin.push('Material: '+w[0]);
+  if(w[0]==='Bambu'&&D.tons[tom].midi<=67)obs='Bambu em falta neste tom, até a próxima encomenda de material.';
   if(m.march){tot+=w[0]==='Bambu'?m.march.Bambu:m.march['*'];lin.push('Com marchetaria')}}
  var nota=D.tons[tom];
  if(window.Escalas && notaAtual && notaAtual.midi!==nota.midi && Escalas.estado(ouvir)!=='parado')Escalas.parar();
@@ -38,7 +39,7 @@ function calc(){var m=M(),tot=0,lin=[m.n],obs='',tom=null,parts=1,chk={};
   if(a[0]==='estojo'){var b=ma.querySelector('b[data-k=estojo]');b.textContent=es?'+ '+br(es):'sob consulta'}
   if(!chk[a[0]])return;
   if(a[0]==='march'&&chk.faixa)return;
-  if(a[0]==='estojo'){if(es)tot+=es;else obs='Estojo: valor sob consulta.';lin.push(a[1])}else{tot+=a[2];lin.push(a[1])}});
+  if(a[0]==='estojo'){if(es)tot+=es;else obs=(obs?obs+' ':'')+'Estojo: valor sob consulta.';lin.push(a[1])}else{tot+=a[2];lin.push(a[1])}});
  $('mtot').textContent=br(tot);$('mobs').textContent=obs;
  $('mwa').href='https://wa.me/'+D.wa+'?text='+encodeURIComponent('Olá, Igor! Montei no site:\n- '+lin.join('\n- ')+'\nTotal estimado: '+br(tot)+(obs?'\n'+obs:''))}
 mm.onchange=setm;mw.onchange=function(){fillt();calc()};mt.onchange=calc;mp.onchange=calc;ma.onchange=calc;setm();
