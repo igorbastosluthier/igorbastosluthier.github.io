@@ -92,6 +92,13 @@ function pagina(sr, sinal) {
     this.currentTime = 0;
     Object.defineProperty(this, "currentTime", { get: function () { return agora; } });
   }
+  /* window e document também ouvem eventos (43ee2e5, 24/11: pagehide e visibilitychange param a nota de referência) */
+  const ouvintesDe = function (alvo) {
+    const o = {};
+    alvo.addEventListener = function (t, fn) { (o[t] = o[t] || []).push(fn); };
+    alvo.disparar = function (t) { (o[t] || []).forEach(function (fn) { fn({ target: alvo }); }); };
+    return alvo;
+  };
   const janela = {
     PifeCalc: PifeCalc,
     AudioContext: AudioContextFalso,
@@ -102,7 +109,8 @@ function pagina(sr, sinal) {
     document: { getElementById: el, querySelectorAll: function (sel) { return sel === "[name=af-modo]" ? radios : []; }, querySelector: function () { return null; } },
     Math: Math, Float32Array: Float32Array, Float64Array: Float64Array, Promise: Promise, console: console
   };
-  janela.window = janela;
+  janela.window = ouvintesDe(janela);
+  ouvintesDe(janela.document);
   vm.createContext(janela);
   vm.runInContext(FONTE, janela, { filename: ARQ });
   return {
