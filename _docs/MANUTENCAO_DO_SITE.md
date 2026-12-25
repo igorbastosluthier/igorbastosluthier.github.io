@@ -24,6 +24,7 @@ git pull --ff-only
 # editar
 node tests/pife.test.js && node tests/naf.test.js && node tests/afinador.test.js && node tests/afinador_vies.test.js && node tests/escalas.test.js && node tests/pife_motor.test.js && node tests/furos_varredura.test.js && node tests/videos_som.test.js
 python tools/build_search_index.py && node tests/busca.test.js
+node tests/tabela_hermes.test.js
 git add <arquivos>
 git commit -m "área: o que mudou (em português, para o Igor ler)"
 git push origin main
@@ -64,6 +65,7 @@ git push origin main
 ## 3. Testes (rodar sempre antes de publicar)
 | Comando | Confere |
 |---|---|
+| `node tests/tabela_hermes.test.js` | site e HERMES com os mesmos preços, nos dois sentidos (Valores, Monte e preços soltos nas outras páginas); lista o que difere |
 | `node tests/pife.test.js` | cálculo do pífano contra `tests/fixtures/pife.json` (gerado por `tests/gen_pife_fixtures.js`) |
 | `node tests/pife_motor.test.js` | pífano contra o motor do app (`tests/fixtures/pife_motor.json`, gerado por `tests/gen_pife_motor.py`): pé a até 1,5 mm, furos a até 7 mm (rms ≤ 2,5 mm) |
 | `node tests/naf.test.js` | cálculo da NAF contra `tests/fixtures/naf_ref.json` (gerado por `tests/gen_naf_reference.py`) |
