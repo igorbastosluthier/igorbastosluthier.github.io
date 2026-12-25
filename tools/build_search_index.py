@@ -110,7 +110,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 PULAR = {"script", "style", "svg", "noscript", "select", "button", "template", "form", "nav", "table"}
 BLOCOS = {"p", "li", "dd", "dt", "td", "th", "div", "h1", "h2", "h3", "h4", "summary", "br", "figcaption",
           "caption", "section", "header", "details", "ul", "ol", "span", "figure"}
-SEM_TEXTO = {"falta-bambu", "peca", "antigos", "pcards"}  # cartoes de peca entram como pecas, nao no texto da pagina
+SEM_TEXTO = {"peca", "antigos", "pcards"}  # cartoes de peca entram como pecas, nao no texto da pagina
 # Paginas em que os titulos h2/h3 sem id ganham um (para o link da busca cair no lugar certo).
 IDS_NOS_TITULOS = {"valores.html": "v-", "tabelas.html": "t-", "privacidade.html": "s-"}
 
